@@ -1,0 +1,17 @@
+.git
+.gitignore
+.idea
+.vscode
+.DS_Store
+
+# Local build/test artifacts
+**/*.log
+**/.cache
+**/tmp
+**/dist
+**/bin
+
+# Docs/config not needed in image build context
+AGENTS.md
+README.md
+

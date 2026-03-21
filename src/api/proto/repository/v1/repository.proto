@@ -1,0 +1,13 @@
+syntax = "proto3";
+
+package repository.v1;
+
+option go_package = "go-prototype/internal/adapters/inbound/grpcapi/repositoryv1;repositoryv1";
+
+import "google/protobuf/empty.proto";
+import "google/protobuf/struct.proto";
+
+service RepositoryService {
+  rpc ListItems(google.protobuf.Empty) returns (google.protobuf.ListValue);
+}
+

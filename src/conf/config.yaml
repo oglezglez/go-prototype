@@ -1,0 +1,52 @@
+app:
+  name: go-prototype
+
+inbound:
+  adapters: [http, grpc]
+
+outbound:
+  adapter: mock
+  postgres:
+    host: 127.0.0.1
+    port: 5432
+    user: postgres
+    password: postgres
+    database: go_prototype
+    sslmode: disable
+    max_open_conns: 5
+    max_idle_conns: 5
+    conn_max_lifetime: 30m
+  mongodb:
+    uri: mongodb://127.0.0.1:27017
+    database: go_prototype
+    collection: repository_items
+    connect_timeout: 5s
+
+greeting:
+  message: Hello
+  default_name: World
+
+http:
+  host: 0.0.0.0
+  port: 8080
+  read_timeout: 5s
+  write_timeout: 5s
+  idle_timeout: 30s
+  shutdown_timeout: 10s
+  oauth2:
+    enabled: false
+    introspection_url: ""
+    client_id: ""
+    client_secret: ""
+    required_scopes: []
+
+grpc:
+  host: 0.0.0.0
+  port: 9090
+  shutdown_timeout: 10s
+
+logging:
+  level: info
+  format: json
+  add_source: true
+
